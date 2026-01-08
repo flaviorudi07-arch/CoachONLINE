@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TRAINING | Expertise & Performance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne pour le côté brutaliste/moderne et Inter pour la lecture -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP pour les animations de scroll complexes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --accent: #dfff00; /* Jaune néon/volt */
+            --bg: #0a0a0a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+        .font-syne { font-family: 'Syne', sans-serif; }
+        
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+
+        .accent-glow {
+            box-shadow: 0 0 30px rgba(223, 255, 0, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+        /* Animation Classes */
+        .reveal-up { opacity: 0; transform: translateY(50px); }
+        .parallax-bg { will-change: transform; }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        /* Vitesse accélérée : de 30s à 12s */
+        .animate-marquee-fast {
+            animation: marquee 12s linear infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- CURSEUR PERSONNALISÉ -->
+    <div id="custom-cursor" class="fixed w-4 h-4 bg-[var(--accent)] rounded-full pointer-events-none z-[9999] opacity-0 mix-blend-difference transition-opacity duration-300 hidden md:block"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 py-6 px-8 flex justify-between items-center mix-blend-difference">
+        <a href="#" class="text-2xl font-syne font-extrabold tracking-tighter uppercase italic">
+            Neo<span class="text-[var(--accent)]">.</span>
+        </a>
+        <div class="hidden md:flex gap-12 text-[10px] font-bold uppercase tracking-[0.3em]">
+            <a href="#expertise" class="hover:text-[var(--accent)] transition-colors text-white">L'Expertise</a>
+            <a href="#transformations" class="hover:text-[var(--accent)] transition-colors text-white">Avant/Après</a>
+            <a href="#results" class="hover:text-[var(--accent)] transition-colors text-white">Témoignages</a>
+        </div>
+        <a href="#contact" class="bg-white text-black px-6 py-2 text-[10px] font-bold uppercase tracking-widest hover:bg-[var(--accent)] transition-all duration-500">
+            Me contacter
+        </a>
+    </nav>
+
+    <!-- HERO SECTION AVEC PARALLAX -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&q=80" 
+                alt="Coach concentration intense" 
+                class="w-full h-full object-cover opacity-50 parallax-bg scale-110 grayscale"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4">
+            <h1 class="font-syne text-[15vw] lg:text-[10vw] font-extrabold leading-[0.8] uppercase tracking-tighter italic mb-4">
+                La Science <br> 
+                <span class="text-outline italic">Du Résultat</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-neutral-400 text-sm md:text-base uppercase tracking-[0.2em] font-light reveal-up">
+                Plus de 10 ans d'expertise au service de votre transformation physique. <br>
+                Une approche sans compromis, dictée par la data et l'expérience.
+            </p>
+            <div class="mt-12 flex justify-center gap-4 reveal-up">
+                <div class="animate-bounce w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TEXTE DÉFILANT (MARQUEE ACCÉLÉRÉ) -->
+    <div class="py-10 bg-[var(--accent)] overflow-hidden rotate-[-2deg] scale-105 z-20 relative">
+        <div class="flex whitespace-nowrap font-syne font-extrabold text-black text-4xl md:text-6xl uppercase italic space-x-12 animate-marquee-fast">
+            <span>Certifié BPJEPS • Master Nutrition • Biomécanique Appliquée • 500+ Transformations • Expertise Terrain • Certifié BPJEPS • Master Nutrition • Biomécanique Appliquée • 500+ Transformations • Expertise Terrain • </span>
+        </div>
+    </div>
+
+    <!-- SECTION EXPERTISE (PARCOURS) -->
+    <section id="expertise" class="py-40 px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+            <div class="space-y-12">
+                <div class="reveal-up">
+                    <span class="text-[var(--accent)] font-bold text-[10px] uppercase tracking-[0.5em]">01. Le Coach</span>
+                    <h2 class="text-5xl md:text-7xl font-syne font-bold leading-none tracking-tighter mt-4">Un parcours <br> <span class="italic font-normal">sans failles.</span></h2>
+                </div>
+                
+                <div class="space-y-8 reveal-up">
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-[var(--accent)] flex-shrink-0 flex items-center justify-center text-black font-bold">10</div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase italic">Années d'expérience</h4>
+                            <p class="text-neutral-400 text-sm mt-2 font-light">De la préparation athlétique de haut niveau au coaching individuel premium.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full border border-[var(--accent)] flex-shrink-0 flex items-center justify-center text-[var(--accent)] font-bold italic">S</div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase italic">Approche Scientifique</h4>
+                            <p class="text-neutral-400 text-sm mt-2 font-light">Diplômé en Sciences du Sport et spécialisé en nutrition métabolique.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-white flex-shrink-0 flex items-center justify-center text-black font-bold">C</div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase italic">Certifications</h4>
+                            <p class="text-neutral-400 text-sm mt-2 font-light">Expert certifié NASM-PES et spécialiste en correction posturale.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-white/10 flex gap-12 reveal-up">
+                    <div>
+                        <div class="text-3xl font-syne font-bold">500+</div>
+                        <div class="text-[8px] uppercase tracking-widest text-neutral-500 mt-1">Élèves suivis</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-syne font-bold">15k</div>
+                        <div class="text-[8px] uppercase tracking-widest text-neutral-500 mt-1">Heures de coaching</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative group reveal-up">
+                <div class="absolute -inset-4 bg-[var(--accent)] opacity-10 blur-2xl"></div>
+                <img 
+                    src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80" 
+                    alt="Détail muscles et effort" 
+                    class="relative rounded-3xl grayscale brightness-75 group-hover:grayscale-0 transition-all duration-1000"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TRANSFORMATIONS (AVANT/APRÈS ENRICHIE) -->
+    <section id="transformations" class="py-40 bg-neutral-900/20">
+        <div class="px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-24 reveal-up">
+                <h2 class="text-6xl md:text-8xl font-syne font-extrabold uppercase italic leading-none tracking-tighter">Études <br> <span class="text-outline">De Cas</span></h2>
+                <p class="text-neutral-500 mt-8 uppercase tracking-[0.3em] text-xs">Des résultats mathématiques, pas de magie.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Transformation 1 -->
+                <div class="group reveal-up overflow-hidden rounded-3xl border border-white/5 bg-neutral-900/50 p-4 transition-all hover:border-[var(--accent)]/30">
+                    <div class="grid grid-cols-2 gap-2 h-96">
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80" alt="Avant" class="h-full w-full object-cover opacity-60">
+                            <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Avant</div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2ec617?auto=format&fit=crop&q=80" alt="Après" class="h-full w-full object-cover">
+                            <div class="absolute bottom-4 left-4 bg-[var(--accent)] text-black px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Après</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center px-2">
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase">Sèche Athlétique</h4>
+                            <p class="text-neutral-500 text-xs uppercase tracking-widest mt-1">Focus : Définition & Perte de gras</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[var(--accent)] font-syne font-bold text-xl">-8% MG</div>
+                            <div class="text-neutral-600 text-[9px] uppercase font-bold italic">12 semaines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation 2 -->
+                <div class="group reveal-up overflow-hidden rounded-3xl border border-white/5 bg-neutral-900/50 p-4 transition-all hover:border-[var(--accent)]/30" style="transition-delay: 0.1s;">
+                    <div class="grid grid-cols-2 gap-2 h-96">
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80" alt="Avant" class="h-full w-full object-cover opacity-60">
+                            <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Avant</div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?auto=format&fit=crop&q=80" alt="Après" class="h-full w-full object-cover">
+                            <div class="absolute bottom-4 left-4 bg-[var(--accent)] text-black px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Après</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center px-2">
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase">Prise de Masse</h4>
+                            <p class="text-neutral-500 text-xs uppercase tracking-widest mt-1">Focus : Hypertrophie Maximale</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[var(--accent)] font-syne font-bold text-xl">+12kg Muscle</div>
+                            <div class="text-neutral-600 text-[9px] uppercase font-bold italic">6 mois</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation 3 -->
+                <div class="group reveal-up overflow-hidden rounded-3xl border border-white/5 bg-neutral-900/50 p-4 transition-all hover:border-[var(--accent)]/30" style="transition-delay: 0.2s;">
+                    <div class="grid grid-cols-2 gap-2 h-96">
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80" alt="Avant" class="h-full w-full object-cover opacity-60">
+                            <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Avant</div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&q=80" alt="Après" class="h-full w-full object-cover">
+                            <div class="absolute bottom-4 left-4 bg-[var(--accent)] text-black px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Après</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center px-2">
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase">Recomposition</h4>
+                            <p class="text-neutral-500 text-xs uppercase tracking-widest mt-1">Focus : Ratio Muscle/Gras</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[var(--accent)] font-syne font-bold text-xl">Transfo Totale</div>
+                            <div class="text-neutral-600 text-[9px] uppercase font-bold italic">16 semaines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transformation 4 -->
+                <div class="group reveal-up overflow-hidden rounded-3xl border border-white/5 bg-neutral-900/50 p-4 transition-all hover:border-[var(--accent)]/30" style="transition-delay: 0.3s;">
+                    <div class="grid grid-cols-2 gap-2 h-96">
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&q=80" alt="Avant" class="h-full w-full object-cover opacity-60">
+                            <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Avant</div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80" alt="Après" class="h-full w-full object-cover">
+                            <div class="absolute bottom-4 left-4 bg-[var(--accent)] text-black px-4 py-1 text-[10px] font-bold uppercase tracking-widest">Après</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center px-2">
+                        <div>
+                            <h4 class="font-syne font-bold text-xl uppercase">Performance Pro</h4>
+                            <p class="text-neutral-500 text-xs uppercase tracking-widest mt-1">Focus : Gain de Force & Explosivité</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[var(--accent)] font-syne font-bold text-xl">+40kg Squat</div>
+                            <div class="text-neutral-600 text-[9px] uppercase font-bold italic">20 semaines</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section id="results" class="py-40">
+        <div class="px-8 max-w-7xl mx-auto mb-20 text-center">
+            <h2 class="text-6xl md:text-8xl font-syne font-extrabold uppercase reveal-up italic">Paroles <br> <span class="text-outline not-italic">De Guerriers</span></h2>
+        </div>
+        
+        <div class="flex gap-12 px-8 overflow-x-auto pb-10 no-scrollbar">
+            <!-- Card Témoignage 1 -->
+            <div class="min-w-[300px] md:min-w-[450px] bg-neutral-900/40 p-10 rounded-3xl border border-white/5 reveal-up">
+                <i data-lucide="quote" class="text-[var(--accent)] mb-8 opacity-50"></i>
+                <p class="text-xl md:text-2xl text-neutral-200 italic font-light mb-8 leading-relaxed">"Ce n'est pas juste un coach, c'est une encyclopédie vivante. Sa compréhension de la nutrition a débloqué mon plateau de stagnation en 15 jours."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center font-bold">JD</div>
+                    <div>
+                        <div class="font-bold font-syne">Julien D.</div>
+                        <div class="text-[9px] text-[var(--accent)] uppercase font-bold tracking-widest">Entrepreneur</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card Témoignage 2 -->
+            <div class="min-w-[300px] md:min-w-[450px] bg-neutral-900/40 p-10 rounded-3xl border border-white/5 reveal-up" style="transition-delay: 0.2s;">
+                <i data-lucide="quote" class="text-[var(--accent)] mb-8 opacity-50"></i>
+                <p class="text-xl md:text-2xl text-neutral-200 italic font-light mb-8 leading-relaxed">"J'ai enfin compris pourquoi je me blessais tout le temps. Sa correction posturale est incroyable. Je suis plus fort et sans douleur."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center font-bold">SM</div>
+                    <div>
+                        <div class="font-bold font-syne">Sarah M.</div>
+                        <div class="text-[9px] text-[var(--accent)] uppercase font-bold tracking-widest">Sportive Pro</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card Témoignage 3 -->
+            <div class="min-w-[300px] md:min-w-[450px] bg-neutral-900/40 p-10 rounded-3xl border border-white/5 reveal-up" style="transition-delay: 0.4s;">
+                <i data-lucide="quote" class="text-[var(--accent)] mb-8 opacity-50"></i>
+                <p class="text-xl md:text-2xl text-neutral-200 italic font-light mb-8 leading-relaxed">"Une rigueur chirurgicale. Si vous voulez des excuses, allez ailleurs. Si vous voulez changer, c'est l'homme qu'il vous faut."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-neutral-800 flex items-center justify-center font-bold">AK</div>
+                    <div>
+                        <div class="font-bold font-syne">Alex K.</div>
+                        <div class="text-[9px] text-[var(--accent)] uppercase font-bold tracking-widest">Ingénieur</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-40 px-8 bg-[var(--accent)] text-black">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-7xl md:text-[8vw] font-syne font-extrabold uppercase italic leading-[0.8] mb-12 tracking-tighter">
+                Votre Nouvelle <br> Version Attend.
+            </h2>
+            <p class="text-xl mb-12 font-bold uppercase tracking-widest italic opacity-80">Contact direct pour étude de dossier.</p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="mailto:coach@neo-training.com" class="bg-black text-white px-12 py-8 font-syne font-extrabold uppercase italic text-2xl hover:scale-105 transition-transform flex items-center gap-4">
+                    Envoyer un mail
+                    <i data-lucide="send" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+            <div>
+                <div class="text-4xl font-syne font-extrabold italic mb-4">NEO<span class="text-[var(--accent)]">.</span></div>
+                <p class="text-neutral-600 text-[10px] uppercase tracking-[0.5em] font-bold">Expertise Certifiée • Engineering Strength</p>
+            </div>
+            <div class="flex gap-10 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-white transition-colors">YouTube</a>
+            </div>
+            <div class="text-[9px] uppercase font-bold tracking-widest text-neutral-700">© 2024 TOUS DROITS RÉSERVÉS</div>
+        </div>
+    </footer>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                opacity: 1
+            });
+        });
+
+        // Parallax Effect on Hero Background
+        gsap.to(".parallax-bg", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 300,
+            scale: 1.3
+        });
+
+        // Reveal animations on scroll
+        gsap.utils.toArray(".reveal-up").forEach(el => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power4.out"
+            });
+        });
+    </script>
+</body>
+</html>
